@@ -49,6 +49,7 @@
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Set up AskNavidrome" href="setup.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
@@ -190,7 +191,10 @@
 </button></div>
         <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
     <div class="bd-toc-item navbar-nav active">
-        
+        <ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="setup.html">Set up AskNavidrome</a></li>
+</ul>
+
     </div>
 </nav></div>
     </div>
@@ -361,7 +365,8 @@
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#run-the-catalog-sync-service">Run the catalog sync service</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#configuration">Configuration</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#catalog-synchronization">Catalog synchronization</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#build-the-lambda-image">Build the Lambda image</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#first-time-setup">First-time setup</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#build-and-deploy-the-lambda-zip">Build and deploy the Lambda ZIP</a></li>
 </ul>
             </nav>
         </div>
@@ -381,8 +386,11 @@ catalog on startup and at a configurable interval, and handles Alexa Music
 Skill playback directives.</p>
 <p>Amazon Music Skills use a Lambda endpoint; a directly exposed HTTP server is
 not a valid Music Skill endpoint. The project provides a long-running Docker
-service for catalog synchronization and local testing, and a Lambda container
-image for Alexa directives.</p>
+service for catalog synchronization and local testing, and a ZIP package for
+the Lambda Alexa directive handler. The ZIP deployment does not require ECR.
+Each push to <code class="docutils literal notranslate"><span class="pre">main</span></code> builds the Docker image and creates a GitHub release with
+the Lambda ZIP. Both use the same UTC timestamp and short-commit tag, such as
+<code class="docutils literal notranslate"><span class="pre">20261220.181546-a1b2c3d</span></code>; the image also updates the <code class="docutils literal notranslate"><span class="pre">latest</span></code> tag.</p>
 <section id="features">
 <h2>Features<a class="headerlink" href="#features" title="Link to this heading">#</a></h2>
 <ul class="simple">
@@ -400,6 +408,8 @@ configurable schedule.</p></li>
 </section>
 <section id="amazon-account-setup">
 <h2>Amazon account setup<a class="headerlink" href="#amazon-account-setup" title="Link to this heading">#</a></h2>
+<p>For the full Developer Console, LWA, catalog, and Lambda procedures, see the
+<a class="reference internal" href="setup.html"><span class="doc">Set up AskNavidrome</span></a> guide.</p>
 <ol class="arabic simple">
 <li><p>Create an Alexa Music Skill in the Alexa Developer Console and select an
 AWS Lambda endpoint. Follow the
@@ -408,15 +418,17 @@ AWS Lambda endpoint. Follow the
 <code class="docutils literal notranslate"><span class="pre">alexa::ask:catalogs:readwrite</span></code> scope. Keep its client secret and refresh
 token private.</p></li>
 <li><p>Create a catalog with type <code class="docutils literal notranslate"><span class="pre">AMAZON.MusicRecording</span></code> and usage
-<code class="docutils literal notranslate"><span class="pre">AlexaMusic.Catalog.MusicRecording</span></code>. Associate it with the Music Skill.
-Record the resulting skill and catalog IDs. See the
+<code class="docutils literal notranslate"><span class="pre">AlexaMusic.Catalog.MusicRecording</span></code>. The sync service associates it with
+the Music Skill before its first upload. Record the skill and catalog IDs.
+See the
 <a class="reference external" href="https://developer.amazon.com/en-US/docs/alexa/smapi/catalog-content-upload.html">Catalog Management API guide</a>.</p></li>
-<li><p>Configure the Lambda endpoint with <code class="docutils literal notranslate"><span class="pre">Dockerfile.lambda</span></code> and set its
-<code class="docutils literal notranslate"><span class="pre">NAVI_URL</span></code>, <code class="docutils literal notranslate"><span class="pre">NAVI_USER</span></code>, and <code class="docutils literal notranslate"><span class="pre">NAVI_PASS</span></code> environment variables. The
-URL must be publicly reachable over HTTPS by Alexa-enabled devices.</p></li>
+<li><p>Create the Lambda function as a ZIP package with the <code class="docutils literal notranslate"><span class="pre">provided.al2023</span></code>
+runtime and the <code class="docutils literal notranslate"><span class="pre">x86_64</span></code> architecture. Set its <code class="docutils literal notranslate"><span class="pre">NAVI_URL</span></code>,
+<code class="docutils literal notranslate"><span class="pre">NAVI_USER</span></code>, and <code class="docutils literal notranslate"><span class="pre">NAVI_PASS</span></code> environment variables. The URL must be
+publicly reachable over HTTPS by Alexa-enabled devices.</p></li>
 <li><p>Set the skill endpoint to the Lambda function ARN in the Developer Console.</p></li>
 </ol>
-<p>The Lambda image handles playback requests. Run the Docker synchronization
+<p>The Lambda ZIP handles playback requests. Run the Docker synchronization
 service separately with its persistent <code class="docutils literal notranslate"><span class="pre">/data</span></code> volume; it refreshes the
 associated catalog on startup and at the configured interval. The catalog
 state file tracks the previously uploaded records so removed tracks can be
@@ -434,7 +446,7 @@ service. This implementation does not provide customer account linking.</p>
 </div>
 <p>The included Compose service exposes port 5000 for local directive testing.
 Do not configure this HTTP address directly as the Alexa Music Skill endpoint;
-use the Lambda container image for that.</p>
+use the Lambda ZIP package for that.</p>
 </section>
 <section id="configuration">
 <h2>Configuration<a class="headerlink" href="#configuration" title="Link to this heading">#</a></h2>
@@ -544,15 +556,32 @@ create separate artist, album, or playlist catalogs.</p>
 selected track’s album. The Navidrome stream endpoint must be reachable from
 the Echo device and support HTTPS streaming.</p>
 </section>
-<section id="build-the-lambda-image">
-<h2>Build the Lambda image<a class="headerlink" href="#build-the-lambda-image" title="Link to this heading">#</a></h2>
-<p>Build <code class="docutils literal notranslate"><span class="pre">Dockerfile.lambda</span></code> for the target Lambda architecture, push the image
-to Amazon ECR, and configure the resulting image URI as the Lambda function’s
-container image. Lambda must have outbound access to Navidrome. The function
-runtime receives Alexa directives directly and returns Music Skill response
-envelopes.</p>
-<p>For local development, the standard image runs the HTTP service and performs
-catalog syncs. Run the Rust tests and formatter checks with:</p>
+<section id="first-time-setup">
+<h2>First-time setup<a class="headerlink" href="#first-time-setup" title="Link to this heading">#</a></h2>
+<p>Follow the <a class="reference internal" href="setup.html"><span class="doc">Set up AskNavidrome</span></a> guide for step-by-step instructions to create the
+Amazon skill and catalog, configure the sync worker, deploy the Lambda ZIP,
+and test playback.</p>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="setup.html">Set up AskNavidrome</a></li>
+</ul>
+</div>
+</section>
+<section id="build-and-deploy-the-lambda-zip">
+<h2>Build and deploy the Lambda ZIP<a class="headerlink" href="#build-and-deploy-the-lambda-zip" title="Link to this heading">#</a></h2>
+<p>Each push to <code class="docutils literal notranslate"><span class="pre">main</span></code> automatically creates a timestamp-and-commit release,
+builds the GHCR image with that same tag, and attaches
+<code class="docutils literal notranslate"><span class="pre">asknavidrome-lambda-&lt;tag&gt;-x86_64.zip</span></code> to the release. No ECR repository is
+needed. The action creates a GitHub Release; it does not deploy to AWS. See
+<a class="reference internal" href="setup.html"><span class="doc">Set up AskNavidrome</span></a> for the Lambda configuration and update instructions.</p>
+<p>To build the ZIP locally, use Docker Buildx:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">docker buildx build --platform linux/amd64 --file Dockerfile.lambda \</span>
+<span class="go">  --target artifact --output type=local,dest=dist .</span>
+</pre></div>
+</div>
+<p>The local ZIP is written to <code class="docutils literal notranslate"><span class="pre">dist/asknavidrome.zip</span></code>. For local development,
+the standard Docker image runs the HTTP service and performs catalog syncs.
+Run the Rust tests and formatter checks with:</p>
 <div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">cargo test</span>
 <span class="go">cargo fmt -- --check</span>
 </pre></div>
@@ -571,6 +600,15 @@ catalog syncs. Run the Rust tests and formatter checks with:</p>
                 <footer class="prev-next-footer d-print-none">
                   
 <div class="prev-next-area">
+    <a class="right-next"
+       href="setup.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Set up AskNavidrome</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
 </div>
                 </footer>
               
@@ -594,7 +632,8 @@ catalog syncs. Run the Rust tests and formatter checks with:</p>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#run-the-catalog-sync-service">Run the catalog sync service</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#configuration">Configuration</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#catalog-synchronization">Catalog synchronization</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#build-the-lambda-image">Build the Lambda image</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#first-time-setup">First-time setup</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#build-and-deploy-the-lambda-zip">Build and deploy the Lambda ZIP</a></li>
 </ul>
   </nav></div>
 

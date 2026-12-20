@@ -6,10 +6,11 @@ WORKDIR /app
 COPY Cargo.toml Cargo.lock ./
 COPY src ./src
 RUN cargo build --locked --release
+RUN apk add --no-cache zip
+RUN install -D -m 755 target/release/asknavidrome /out/bootstrap \
+    && cd /out \
+    && zip -X -9 asknavidrome.zip bootstrap
 
-FROM public.ecr.aws/lambda/provided:al2023
+FROM scratch AS artifact
 
-COPY --from=build /app/target/release/asknavidrome /var/runtime/bootstrap
-
-CMD ["bootstrap"]
-
+COPY --from=build /out/asknavidrome.zip /asknavidrome.zip

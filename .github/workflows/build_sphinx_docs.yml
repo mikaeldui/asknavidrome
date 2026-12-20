@@ -1,52 +1,49 @@
-name: "Documentation Generator"
-on: 
+name: "Deploy documentation"
+on:
   workflow_dispatch:
   push:
     branches:
       - main
 
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
 jobs:
-  build-documentation:
-    name: Build Sphinx documentation
+  deploy-documentation:
+    name: Build and deploy Sphinx documentation
     runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      # https://github.com/marketplace/actions/checkout
       - name: Checkout the repository
         uses: actions/checkout@v5
 
-      # https://github.com/marketplace/actions/setup-python
       - name: Install Python
         uses: actions/setup-python@v6
         with:
           python-version: '3.13'
 
       - name: Setup Python environment
-        run: |
-          python3 -m pip install --upgrade pip
-          pip3 install -r sphinx/requirements.txt
+        run: python3 -m pip install -r sphinx/requirements.txt
 
-      - name: Prepare for new documentation
-        run: |
-          rm -rf sphinx/_build
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
 
       - name: Generate documentation
         run: make -C sphinx html
 
-      - name: Prepare documentation directory and insert files
-        run: |
-          rm -rf docs
-          mkdir docs
-          touch docs/.gitkeep
-          touch docs/.nojekyll
-          mv sphinx/_build/html/* docs
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: sphinx/_build/html
 
-      - name: Commit changes
-        run: |
-          git config --global user.name 'Ross Stewart'
-          git config --global user.email 'rosskouk@users.noreply.github.com'
-          git add docs/.gitkeep
-          git add docs/.nojekyll
-          git add *
-          git commit -am "Documentation update"
-          git push
-        continue-on-error: true
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

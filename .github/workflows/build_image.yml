@@ -1,24 +1,30 @@
-name: "Docker Container"
+name: "Container and Lambda Release"
 on:
-  workflow_dispatch:
   push:
-    tags:
-      - '*'
+    branches:
+      - main
 
 env:
   REGISTRY: ghcr.io
   IMAGE_NAME: ${{ github.repository }}
 
+permissions:
+  contents: write
+
 jobs:
-  build-and-push-image:
+  build-and-release:
     runs-on: ubuntu-latest
     permissions:
-      contents: read
+      contents: write
       packages: write
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v5.0.0
+
+      - name: Generate image version
+        id: version
+        run: echo "value=$(date -u +%Y%m%d.%H%M%S)-$(git rev-parse --short=7 HEAD)" >> "$GITHUB_OUTPUT"
 
       - name: Set up QEMU
         uses: docker/setup-qemu-action@v3.6.0
@@ -38,6 +44,9 @@ jobs:
         uses: docker/metadata-action@v5.8.0
         with:
           images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
+          tags: |
+            type=raw,value=${{ steps.version.outputs.value }}
+            type=raw,value=latest
 
       - name: Build and push Docker image
         uses: docker/build-push-action@v6.18.0
@@ -47,3 +56,25 @@ jobs:
           push: true
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
+
+      - name: Build Lambda ZIP
+        run: |
+          mkdir -p dist/lambda
+          docker buildx build \
+            --platform linux/amd64 \
+            --file Dockerfile.lambda \
+            --target artifact \
+            --output type=local,dest=dist/lambda \
+            .
+          mv dist/lambda/asknavidrome.zip "dist/asknavidrome-lambda-${{ steps.version.outputs.value }}-x86_64.zip"
+
+      - name: Create tagged release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ steps.version.outputs.value }}
+        run: |
+          gh release create "$RELEASE_TAG" \
+            "dist/asknavidrome-lambda-${RELEASE_TAG}-x86_64.zip" \
+            --title "$RELEASE_TAG" \
+            --generate-notes \
+            --target "$GITHUB_SHA"

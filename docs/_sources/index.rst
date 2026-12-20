@@ -8,8 +8,11 @@ Skill playback directives.
 
 Amazon Music Skills use a Lambda endpoint; a directly exposed HTTP server is
 not a valid Music Skill endpoint. The project provides a long-running Docker
-service for catalog synchronization and local testing, and a Lambda container
-image for Alexa directives.
+service for catalog synchronization and local testing, and a ZIP package for
+the Lambda Alexa directive handler. The ZIP deployment does not require ECR.
+Each push to ``main`` builds the Docker image and creates a GitHub release with
+the Lambda ZIP. Both use the same UTC timestamp and short-commit tag, such as
+``20261220.181546-a1b2c3d``; the image also updates the ``latest`` tag.
 
 Features
 --------
@@ -28,6 +31,9 @@ Features
 Amazon account setup
 --------------------
 
+For the full Developer Console, LWA, catalog, and Lambda procedures, see the
+:doc:`setup` guide.
+
 #. Create an Alexa Music Skill in the Alexa Developer Console and select an
    AWS Lambda endpoint. Follow the
    `Music Skill setup guide <https://developer.amazon.com/en-US/docs/alexa/music-skills/steps-to-create-a-music-skill.html>`_.
@@ -35,15 +41,17 @@ Amazon account setup
    ``alexa::ask:catalogs:readwrite`` scope. Keep its client secret and refresh
    token private.
 #. Create a catalog with type ``AMAZON.MusicRecording`` and usage
-   ``AlexaMusic.Catalog.MusicRecording``. Associate it with the Music Skill.
-   Record the resulting skill and catalog IDs. See the
+   ``AlexaMusic.Catalog.MusicRecording``. The sync service associates it with
+   the Music Skill before its first upload. Record the skill and catalog IDs.
+   See the
    `Catalog Management API guide <https://developer.amazon.com/en-US/docs/alexa/smapi/catalog-content-upload.html>`_.
-#. Configure the Lambda endpoint with ``Dockerfile.lambda`` and set its
-   ``NAVI_URL``, ``NAVI_USER``, and ``NAVI_PASS`` environment variables. The
-   URL must be publicly reachable over HTTPS by Alexa-enabled devices.
+#. Create the Lambda function as a ZIP package with the ``provided.al2023``
+   runtime and the ``x86_64`` architecture. Set its ``NAVI_URL``,
+   ``NAVI_USER``, and ``NAVI_PASS`` environment variables. The URL must be
+   publicly reachable over HTTPS by Alexa-enabled devices.
 #. Set the skill endpoint to the Lambda function ARN in the Developer Console.
 
-The Lambda image handles playback requests. Run the Docker synchronization
+The Lambda ZIP handles playback requests. Run the Docker synchronization
 service separately with its persistent ``/data`` volume; it refreshes the
 associated catalog on startup and at the configured interval. The catalog
 state file tracks the previously uploaded records so removed tracks can be
@@ -65,7 +73,7 @@ Set the environment below, then start the service:
 
 The included Compose service exposes port 5000 for local directive testing.
 Do not configure this HTTP address directly as the Alexa Music Skill endpoint;
-use the Lambda container image for that.
+use the Lambda ZIP package for that.
 
 Configuration
 -------------
@@ -157,17 +165,37 @@ Alexa playback currently advances to the next or previous track on the
 selected track's album. The Navidrome stream endpoint must be reachable from
 the Echo device and support HTTPS streaming.
 
-Build the Lambda image
-----------------------
+First-time setup
+----------------
 
-Build ``Dockerfile.lambda`` for the target Lambda architecture, push the image
-to Amazon ECR, and configure the resulting image URI as the Lambda function's
-container image. Lambda must have outbound access to Navidrome. The function
-runtime receives Alexa directives directly and returns Music Skill response
-envelopes.
+Follow the :doc:`setup` guide for step-by-step instructions to create the
+Amazon skill and catalog, configure the sync worker, deploy the Lambda ZIP,
+and test playback.
 
-For local development, the standard image runs the HTTP service and performs
-catalog syncs. Run the Rust tests and formatter checks with:
+.. toctree::
+   :maxdepth: 1
+
+   setup
+
+Build and deploy the Lambda ZIP
+-------------------------------
+
+Each push to ``main`` automatically creates a timestamp-and-commit release,
+builds the GHCR image with that same tag, and attaches
+``asknavidrome-lambda-<tag>-x86_64.zip`` to the release. No ECR repository is
+needed. The action creates a GitHub Release; it does not deploy to AWS. See
+:doc:`setup` for the Lambda configuration and update instructions.
+
+To build the ZIP locally, use Docker Buildx:
+
+.. code-block:: console
+
+   docker buildx build --platform linux/amd64 --file Dockerfile.lambda \
+     --target artifact --output type=local,dest=dist .
+
+The local ZIP is written to ``dist/asknavidrome.zip``. For local development,
+the standard Docker image runs the HTTP service and performs catalog syncs.
+Run the Rust tests and formatter checks with:
 
 .. code-block:: console
 

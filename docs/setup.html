@@ -1,0 +1,824 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Set up AskNavidrome &#8212; AskNavidrome 0.9 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=4418a689" />
+    <link rel="stylesheet" type="text/css" href="_static/css/custom.css?v=06afa432" />
+    <link rel="stylesheet" href="../_static/css/functions.css" type="text/css" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="_static/documentation_options.js?v=3e145956"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'setup';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="prev" title="AskNavidrome" href="index.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="_static/searchtools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">AskNavidrome 0.9 documentation</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Set up AskNavidrome</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://github.com/rosskouk/asknavidrome" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="Source repository"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="_sources/setup.rst" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.rst</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Set up AskNavidrome</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-the-pieces-fit-together">How the pieces fit together</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#before-you-begin">Before you begin</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#create-the-skill-and-catalog">1. Create the skill and catalog</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#create-an-alexa-music-skill">Create an Alexa Music Skill</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#create-login-with-amazon-credentials">Create Login with Amazon credentials</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#create-the-amazon-catalog">Create the Amazon catalog</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#configure-and-start-catalog-sync">2. Configure and start catalog sync</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#build-and-configure-the-lambda-zip">3. Build and configure the Lambda ZIP</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#create-a-release-package">Create a release package</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#create-the-aws-lambda-function">Create the AWS Lambda function</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#connect-and-test-the-skill">4. Connect and test the skill</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#update-the-lambda-after-a-code-change">5. Update the Lambda after a code change</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#configuration-reference">Configuration reference</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#catalog-sync-details">Catalog sync details</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#troubleshooting">Troubleshooting</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="set-up-asknavidrome">
+<h1>Set up AskNavidrome<a class="headerlink" href="#set-up-asknavidrome" title="Link to this heading">#</a></h1>
+<p>This guide walks through a first-time setup: create the Alexa Music Skill and
+its catalog, start the catalog-sync service, deploy the Lambda ZIP, and test
+playback. The shorter configuration reference is on the <a class="reference internal" href="index.html"><span class="doc">AskNavidrome</span></a> page.</p>
+<nav class="contents local" id="in-this-guide">
+<p class="topic-title">In this guide</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#how-the-pieces-fit-together" id="id1">How the pieces fit together</a></p></li>
+<li><p><a class="reference internal" href="#before-you-begin" id="id2">Before you begin</a></p></li>
+<li><p><a class="reference internal" href="#create-the-skill-and-catalog" id="id3">1. Create the skill and catalog</a></p>
+<ul>
+<li><p><a class="reference internal" href="#create-an-alexa-music-skill" id="id4">Create an Alexa Music Skill</a></p></li>
+<li><p><a class="reference internal" href="#create-login-with-amazon-credentials" id="id5">Create Login with Amazon credentials</a></p></li>
+<li><p><a class="reference internal" href="#create-the-amazon-catalog" id="id6">Create the Amazon catalog</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#configure-and-start-catalog-sync" id="id7">2. Configure and start catalog sync</a></p></li>
+<li><p><a class="reference internal" href="#build-and-configure-the-lambda-zip" id="id8">3. Build and configure the Lambda ZIP</a></p>
+<ul>
+<li><p><a class="reference internal" href="#create-a-release-package" id="id9">Create a release package</a></p></li>
+<li><p><a class="reference internal" href="#create-the-aws-lambda-function" id="id10">Create the AWS Lambda function</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#connect-and-test-the-skill" id="id11">4. Connect and test the skill</a></p></li>
+<li><p><a class="reference internal" href="#update-the-lambda-after-a-code-change" id="id12">5. Update the Lambda after a code change</a></p></li>
+<li><p><a class="reference internal" href="#configuration-reference" id="id13">Configuration reference</a></p></li>
+<li><p><a class="reference internal" href="#catalog-sync-details" id="id14">Catalog sync details</a></p></li>
+<li><p><a class="reference internal" href="#troubleshooting" id="id15">Troubleshooting</a></p></li>
+</ul>
+</nav>
+<section id="how-the-pieces-fit-together">
+<h2><a class="toc-backref" href="#id1" role="doc-backlink">How the pieces fit together</a><a class="headerlink" href="#how-the-pieces-fit-together" title="Link to this heading">#</a></h2>
+<p>AskNavidrome has two separate runtime components:</p>
+<ul class="simple">
+<li><p>The Docker service reads your Navidrome library and uploads catalog changes
+to Amazon. It syncs once at startup and then every
+<code class="docutils literal notranslate"><span class="pre">NAVI_SYNC_INTERVAL_MINUTES</span></code>. Its <code class="docutils literal notranslate"><span class="pre">/data</span></code> volume stores the snapshot used
+to detect changes and deletions.</p></li>
+<li><p>The AWS Lambda function handles Alexa Music Skill requests. It looks up
+tracks in Navidrome and returns playback metadata. Alexa-enabled devices
+stream the audio directly from Navidrome; Lambda does not proxy the audio.</p></li>
+</ul>
+<p>The local HTTP endpoint exposed by Docker is for development only. It is not a
+valid endpoint for an Alexa Music Skill. Account linking is not implemented:
+all customers use the single Navidrome account configured by the service.</p>
+</section>
+<section id="before-you-begin">
+<h2><a class="toc-backref" href="#id2" role="doc-backlink">Before you begin</a><a class="headerlink" href="#before-you-begin" title="Link to this heading">#</a></h2>
+<p>You need:</p>
+<ul class="simple">
+<li><p>A Navidrome or Subsonic-compatible server with a user that can browse and
+stream your library.</p></li>
+<li><p>A stable, publicly reachable HTTPS URL for that server. Both Lambda and the
+Echo device must be able to reach it, and its TLS certificate must be valid.
+If Navidrome is behind a reverse proxy, make sure the Subsonic API and stream
+routes are forwarded.</p></li>
+<li><p>Docker Engine with the Docker Compose plugin for the sync service.</p></li>
+<li><p>Amazon Developer and AWS accounts, plus an Alexa-enabled device or the Alexa
+app for testing.</p></li>
+<li><p>The repository’s default <code class="docutils literal notranslate"><span class="pre">main</span></code> branch enabled for GitHub Actions. A push
+to <code class="docutils literal notranslate"><span class="pre">main</span></code> creates a versioned release; the workflow needs permission to
+publish GitHub releases and GHCR images. These permissions are declared in
+the workflow. It does not need AWS credentials.</p></li>
+</ul>
+</section>
+<section id="create-the-skill-and-catalog">
+<h2><a class="toc-backref" href="#id3" role="doc-backlink">1. Create the skill and catalog</a><a class="headerlink" href="#create-the-skill-and-catalog" title="Link to this heading">#</a></h2>
+<section id="create-an-alexa-music-skill">
+<h3><a class="toc-backref" href="#id4" role="doc-backlink">Create an Alexa Music Skill</a><a class="headerlink" href="#create-an-alexa-music-skill" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p>In the <a class="reference external" href="https://developer.amazon.com/alexa/console/ask">Alexa Developer Console</a>,
+choose <strong>Create Skill</strong>.</p></li>
+<li><p>Select <strong>Music &amp; Audio</strong> as the experience and <strong>Music</strong> as the model.
+Choose the primary locale that matches the catalog locale you plan to use.</p></li>
+<li><p>Set the skill name and other requested details. On the skill’s <strong>Endpoint</strong>
+page, copy the Skill ID; the sync service needs it as <code class="docutils literal notranslate"><span class="pre">NAVI_SKILL_ID</span></code>.</p></li>
+<li><p>Keep the skill in development while setting up and testing. Follow Amazon’s
+<a class="reference external" href="https://developer.amazon.com/en-US/docs/alexa/music-skills/steps-to-create-a-music-skill.html">Music Skill creation guide</a>
+if the console flow changes.</p></li>
+</ol>
+</section>
+<section id="create-login-with-amazon-credentials">
+<h3><a class="toc-backref" href="#id5" role="doc-backlink">Create Login with Amazon credentials</a><a class="headerlink" href="#create-login-with-amazon-credentials" title="Link to this heading">#</a></h3>
+<p>The catalog worker calls Amazon’s Skill Management API (SMAPI), so it needs a
+Login with Amazon (LWA) security profile and a refresh token:</p>
+<ol class="arabic simple">
+<li><p>In the <a class="reference external" href="https://developer.amazon.com/loginwithamazon/console/site/lwa/overview.html">LWA console</a>,
+create a security profile using the same developer account that owns the
+skill. Use the LWA console supported by SMAPI.</p></li>
+<li><p>Open the profile’s <strong>Web Settings</strong> and add the redirect URLs required by
+the <a class="reference external" href="https://developer.amazon.com/en-US/docs/alexa/smapi/get-access-token-smapi.html">ASK CLI token guide</a>
+to <strong>Allowed Return URLs</strong> (not <strong>Allowed Origins</strong>) if you use the CLI’s
+no-browser flow.</p></li>
+<li><p>Copy the profile’s client ID and client secret. Use the ASK CLI to generate
+a refresh token for the <code class="docutils literal notranslate"><span class="pre">alexa::ask:catalogs:readwrite</span></code> scope, then
+authorize it with the Amazon developer account that owns the skill. The
+linked guide describes the token flow and the exact CLI options.</p></li>
+<li><p>Store the <strong>refresh token</strong>, client ID, and client secret privately. The
+service uses the refresh token to obtain short-lived access tokens during
+syncs; an access token alone is not sufficient.</p></li>
+</ol>
+<p>Treat the client secret and refresh token like passwords. Do not put them in
+source control, issue comments, screenshots, or a public CI log.</p>
+</section>
+<section id="create-the-amazon-catalog">
+<h3><a class="toc-backref" href="#id6" role="doc-backlink">Create the Amazon catalog</a><a class="headerlink" href="#create-the-amazon-catalog" title="Link to this heading">#</a></h3>
+<p>The application uploads records to a catalog but does not create the catalog
+for you. Use the <a class="reference external" href="https://developer.amazon.com/en-US/docs/alexa/smapi/catalog-content-upload.html">Catalog Management API</a>
+to create one under your developer account:</p>
+<ol class="arabic">
+<li><p>Find your vendor ID in the Amazon Developer Console’s customer details.</p></li>
+<li><p>With a current LWA access token authorized for the catalog write scope,
+call <code class="docutils literal notranslate"><span class="pre">POST</span> <span class="pre">https://api.amazonalexa.com/v0/catalogs</span></code>. In this example,
+<code class="docutils literal notranslate"><span class="pre">LWA_ACCESS_TOKEN</span></code> is an environment variable in your current shell.
+Replace the vendor ID before running the request:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">curl --fail-with-body --request POST https://api.amazonalexa.com/v0/catalogs \</span>
+<span class="go">  --header "Authorization: Bearer ${LWA_ACCESS_TOKEN}" \</span>
+<span class="go">  --header "Content-Type: application/json" \</span>
+<span class="go">  --data '{</span>
+<span class="go">    "title": "AskNavidrome recordings",</span>
+<span class="go">    "type": "AMAZON.MusicRecording",</span>
+<span class="go">    "usage": "AlexaMusic.Catalog.MusicRecording",</span>
+<span class="go">    "vendorId": "your-vendor-id"</span>
+<span class="go">  }'</span>
+</pre></div>
+</div>
+</li>
+<li><p>Save the returned catalog ID as <code class="docutils literal notranslate"><span class="pre">NAVI_CATALOG_ID</span></code>. The sync service
+associates the catalog with the configured skill before its first upload;
+you do not need to upload catalog records manually.</p></li>
+</ol>
+</section>
+</section>
+<section id="configure-and-start-catalog-sync">
+<h2><a class="toc-backref" href="#id7" role="doc-backlink">2. Configure and start catalog sync</a><a class="headerlink" href="#configure-and-start-catalog-sync" title="Link to this heading">#</a></h2>
+<p>From the repository root, create a private environment file:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">cp .env.example .env</span>
+</pre></div>
+</div>
+<p>Edit <code class="docutils literal notranslate"><span class="pre">.env</span></code> and set these required values:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>NAVI_URL=https://music.example.com
+NAVI_USER=your-navidrome-user
+NAVI_PASS=your-navidrome-password
+NAVI_SKILL_ID=your-alexa-skill-id
+NAVI_CATALOG_ID=your-amazon-catalog-id
+NAVI_LWA_CLIENT_ID=your-lwa-client-id
+NAVI_LWA_CLIENT_SECRET=your-lwa-client-secret
+NAVI_LWA_REFRESH_TOKEN=your-lwa-refresh-token
+NAVI_LOCALE_COUNTRY=US
+NAVI_LOCALE_LANGUAGE=en
+NAVI_SYNC_INTERVAL_MINUTES=360
+</pre></div>
+</div>
+<p>Replace the example values; do not paste literal placeholders. <code class="docutils literal notranslate"><span class="pre">NAVI_URL</span></code>
+must use HTTPS and should be the public base URL of Navidrome (include a
+reverse-proxy path prefix if you use one). The locale must match the skill’s
+primary locale. The example interval is six hours; set it to a positive number
+of minutes that suits your library and Amazon’s catalog update needs.</p>
+<p>The repository ignores <code class="docutils literal notranslate"><span class="pre">.env</span></code>. Keep it readable only by the account running
+Docker, and do not commit it. The Lambda function does not need the LWA or
+catalog variables for playback; those belong on the sync service.</p>
+<p>Validate the Compose configuration and start the service:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">docker compose config --quiet</span>
+<span class="go">docker compose up -d --build</span>
+<span class="go">docker compose ps</span>
+<span class="go">docker compose logs -f navisonic</span>
+</pre></div>
+</div>
+<p>The initial sync starts automatically. Watch the <code class="docutils literal notranslate"><span class="pre">navisonic</span></code> logs for a
+successful Navidrome connection and an <code class="docutils literal notranslate"><span class="pre">Uploaded</span> <span class="pre">...</span> <span class="pre">catalog</span> <span class="pre">changes</span></code> or
+<code class="docutils literal notranslate"><span class="pre">Navidrome</span> <span class="pre">catalog</span> <span class="pre">is</span> <span class="pre">up</span> <span class="pre">to</span> <span class="pre">date</span></code> message. Amazon can take time to ingest a
+large initial catalog; the service waits for the upload result and logs
+validation failures.</p>
+<p>Compose stores the sync snapshot in the named <code class="docutils literal notranslate"><span class="pre">navidrome-catalog</span></code> volume
+mounted at <code class="docutils literal notranslate"><span class="pre">/data</span></code>. Keep this volume when upgrading or restarting the
+container. <code class="docutils literal notranslate"><span class="pre">docker</span> <span class="pre">compose</span> <span class="pre">down</span></code> preserves it; do not use
+<code class="docutils literal notranslate"><span class="pre">docker</span> <span class="pre">compose</span> <span class="pre">down</span> <span class="pre">-v</span></code> unless you intentionally want to erase the snapshot.
+If the snapshot is lost, the next sync treats the library as a first upload.</p>
+<p>Compose binds its local test endpoint to <code class="docutils literal notranslate"><span class="pre">127.0.0.1:5000</span></code>. Do not expose this
+port publicly or enter it as the Alexa skill endpoint.</p>
+</section>
+<section id="build-and-configure-the-lambda-zip">
+<h2><a class="toc-backref" href="#id8" role="doc-backlink">3. Build and configure the Lambda ZIP</a><a class="headerlink" href="#build-and-configure-the-lambda-zip" title="Link to this heading">#</a></h2>
+<section id="create-a-release-package">
+<h3><a class="toc-backref" href="#id9" role="doc-backlink">Create a release package</a><a class="headerlink" href="#create-a-release-package" title="Link to this heading">#</a></h3>
+<p>Each push to <code class="docutils literal notranslate"><span class="pre">main</span></code> runs the <strong>Container and Lambda Release</strong> GitHub Action.
+It publishes the Docker image to GHCR and creates a GitHub Release with a
+version tag based on UTC build time and the short commit SHA, for example
+<code class="docutils literal notranslate"><span class="pre">20261220.181546-a1b2c3d</span></code>. The release asset is named
+<code class="docutils literal notranslate"><span class="pre">asknavidrome-lambda-&lt;tag&gt;-x86_64.zip</span></code>. The action creates the GitHub tag and
+release automatically; you do not need to create a version tag yourself.</p>
+<p>Open the repository’s <strong>Releases</strong> page and download the ZIP asset from the
+latest release. If you are setting up a fork, push a commit to its <code class="docutils literal notranslate"><span class="pre">main</span></code>
+branch first and confirm the workflow completed successfully. The action only
+builds and publishes the package; it does <strong>not</strong> upload code to your AWS
+account.</p>
+</section>
+<section id="create-the-aws-lambda-function">
+<h3><a class="toc-backref" href="#id10" role="doc-backlink">Create the AWS Lambda function</a><a class="headerlink" href="#create-the-aws-lambda-function" title="Link to this heading">#</a></h3>
+<ol class="arabic">
+<li><p>In AWS, create an IAM role trusted by Lambda with the
+<code class="docutils literal notranslate"><span class="pre">AWSLambdaBasicExecutionRole</span></code> policy so the function can write its logs.</p></li>
+<li><p>Create a new Lambda function with package type <strong>Zip</strong>, runtime
+<code class="docutils literal notranslate"><span class="pre">provided.al2023</span></code>, architecture <strong>x86_64</strong>, and handler <code class="docutils literal notranslate"><span class="pre">bootstrap</span></code>.
+Amazon’s Music Skill setup currently uses the <strong>US East (N. Virginia)</strong>
+region; follow the current <a class="reference external" href="https://developer.amazon.com/en-US/docs/alexa/music-skills/steps-to-create-a-music-skill.html">Amazon setup guide</a>
+if that requirement changes.</p></li>
+<li><p>Upload the downloaded <code class="docutils literal notranslate"><span class="pre">asknavidrome-lambda-&lt;tag&gt;-x86_64.zip</span></code> in the
+function’s <strong>Code</strong> tab. The ZIP contains the executable <code class="docutils literal notranslate"><span class="pre">bootstrap</span></code> at
+its root. Do not create this function as a container image; Lambda cannot
+convert an existing image function to ZIP package type.</p></li>
+<li><p>In <strong>Configuration &gt; Environment variables</strong>, set:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">NAVI_URL</span></code> — the same public HTTPS Navidrome URL used by the sync worker.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">NAVI_USER</span></code> and <code class="docutils literal notranslate"><span class="pre">NAVI_PASS</span></code> — the Navidrome account used for playback.</p></li>
+</ul>
+<p>Restrict who can view or change these environment variables. Do not add the
+LWA client secret or refresh token unless you intentionally run catalog
+sync events from Lambda.</p>
+</li>
+<li><p>Add an <strong>Alexa Skills Kit</strong> trigger to the Lambda function. Enable Skill ID
+verification and enter the Skill ID copied earlier. This limits invocations
+to your skill.</p></li>
+<li><p>Copy the Lambda function ARN for the next step.</p></li>
+</ol>
+<p>The function must be able to make outbound HTTPS requests to Navidrome. If you
+attach it to a VPC, configure outbound internet access (for example, through a
+NAT gateway). Separately, the Echo device must be able to reach Navidrome’s
+stream URL directly; Lambda network access does not provide that access.</p>
+</section>
+</section>
+<section id="connect-and-test-the-skill">
+<h2><a class="toc-backref" href="#id11" role="doc-backlink">4. Connect and test the skill</a><a class="headerlink" href="#connect-and-test-the-skill" title="Link to this heading">#</a></h2>
+<ol class="arabic simple">
+<li><p>Return to the skill in the Alexa Developer Console and open <strong>Endpoint</strong>.
+Set the default endpoint to the Lambda ARN and save.</p></li>
+<li><p>Enable the skill for testing in the developer console for the configured
+locale.</p></li>
+<li><p>After the catalog upload succeeds, test with the Alexa app or an
+Alexa-enabled device signed in to the developer account that owns the skill.
+Try requesting a track by title or artist and confirm audio streams.</p></li>
+</ol>
+<p>If Alexa recognizes a recording but cannot play it, test the Navidrome URL
+from outside your home network. The Echo must be able to reach the HTTPS
+streaming endpoint directly, and the certificate must be trusted.</p>
+</section>
+<section id="update-the-lambda-after-a-code-change">
+<h2><a class="toc-backref" href="#id12" role="doc-backlink">5. Update the Lambda after a code change</a><a class="headerlink" href="#update-the-lambda-after-a-code-change" title="Link to this heading">#</a></h2>
+<p>Pushing to <code class="docutils literal notranslate"><span class="pre">main</span></code> creates a new tagged release and ZIP, but does not deploy
+that ZIP to AWS. Download the latest asset and upload it to your existing ZIP
+function. With GitHub CLI and AWS CLI configured, you can run this from a
+checkout of the repository:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">TAG="$(gh release view --json tagName --jq .tagName)"</span>
+<span class="go">ASSET="asknavidrome-lambda-${TAG}-x86_64.zip"</span>
+<span class="go">gh release download "$TAG" --pattern "$ASSET"</span>
+<span class="go">aws lambda update-function-code \</span>
+<span class="go">  --function-name asknavidrome \</span>
+<span class="go">  --zip-file "fileb://${ASSET}"</span>
+</pre></div>
+</div>
+<p>The AWS identity used by the CLI needs permission to update that function.
+If the Alexa endpoint points to a Lambda alias or published version rather
+than the unqualified function ARN, update the alias/version as part of your
+deployment too.</p>
+</section>
+<section id="configuration-reference">
+<h2><a class="toc-backref" href="#id13" role="doc-backlink">Configuration reference</a><a class="headerlink" href="#configuration-reference" title="Link to this heading">#</a></h2>
+<p>The complete list of required and optional environment variables, including
+Subsonic API, locale, sync interval, and local HTTP settings, is on the
+<a class="reference internal" href="index.html"><span class="doc">AskNavidrome</span></a> page.</p>
+</section>
+<section id="catalog-sync-details">
+<h2><a class="toc-backref" href="#id14" role="doc-backlink">Catalog sync details</a><a class="headerlink" href="#catalog-sync-details" title="Link to this heading">#</a></h2>
+<p>The first successful sync uploads the current library. Later runs upload only
+new or changed recordings and tombstones for removed recordings. The snapshot
+is written only after Amazon reports successful ingestion. Keep the named
+Docker volume backed up. If it is lost, the next sync performs a full upload.</p>
+<p>The service publishes track records with artist and album references; it does
+not create separate artist, album, or playlist catalogs. Amazon limits the
+catalog to 500,000 entities, and this implementation rejects a library above
+that limit. The current upload is a single part and must remain below Amazon’s
+5 GB single-part limit.</p>
+<p>The Docker worker is the recommended place for scheduled catalog sync. An
+advanced Lambda-based sync can be invoked with the event
+<code class="docutils literal notranslate"><span class="pre">{&quot;source&quot;:&quot;asknavidrome.catalog-sync&quot;}</span></code>, but it requires the LWA/catalog
+environment variables and durable storage mounted at <code class="docutils literal notranslate"><span class="pre">NAVI_DATA_DIR</span></code> (for
+example, Amazon EFS). Lambda’s temporary filesystem is not persistent.</p>
+</section>
+<section id="troubleshooting">
+<h2><a class="toc-backref" href="#id15" role="doc-backlink">Troubleshooting</a><a class="headerlink" href="#troubleshooting" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><strong>The container exits immediately:</strong> check that every required value in
+<code class="docutils literal notranslate"><span class="pre">.env</span></code> is filled in, then run <code class="docutils literal notranslate"><span class="pre">docker</span> <span class="pre">compose</span> <span class="pre">config</span> <span class="pre">--quiet</span></code> and inspect
+<code class="docutils literal notranslate"><span class="pre">docker</span> <span class="pre">compose</span> <span class="pre">logs</span> <span class="pre">navisonic</span></code>.</p></li>
+<li><p><strong>Navidrome requests fail:</strong> verify the URL, port, reverse-proxy route, user,
+and password. From the host, confirm the public HTTPS address is reachable.</p></li>
+<li><p><strong>Catalog upload is unauthorized or forbidden:</strong> verify that the LWA refresh
+token was authorized for <code class="docutils literal notranslate"><span class="pre">alexa::ask:catalogs:readwrite</span></code> and that the
+client ID/secret, Skill ID, catalog ID, and vendor account belong together.</p></li>
+<li><p><strong>Catalog upload fails validation or Alexa finds no tracks:</strong> check that the
+catalog has the recording type and matching usage above, that its locale
+matches the skill locale, and that the upload completed successfully in the
+worker logs.</p></li>
+<li><p><strong>Alexa finds a track but cannot play it:</strong> confirm the Echo can reach the
+public HTTPS Navidrome stream URL; a Lambda-to-Navidrome connection alone is
+not enough.</p></li>
+<li><p><strong>Every sync looks like a full upload:</strong> confirm Compose still has the
+<code class="docutils literal notranslate"><span class="pre">navidrome-catalog</span></code> volume mounted at <code class="docutils literal notranslate"><span class="pre">/data</span></code>.</p></li>
+<li><p><strong>Lambda reports an initialization error:</strong> confirm the function is ZIP
+package type, uses <code class="docutils literal notranslate"><span class="pre">provided.al2023</span></code> and <code class="docutils literal notranslate"><span class="pre">x86_64</span></code>, and that the ZIP has
+an executable named <code class="docutils literal notranslate"><span class="pre">bootstrap</span></code> at the archive root.</p></li>
+</ul>
+<p>For lower-level development, run the Rust tests and formatter checks from the
+repository root:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">cargo test --locked</span>
+<span class="go">cargo fmt -- --check</span>
+</pre></div>
+</div>
+</section>
+</section>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="index.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">AskNavidrome</p>
+      </div>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-the-pieces-fit-together">How the pieces fit together</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#before-you-begin">Before you begin</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#create-the-skill-and-catalog">1. Create the skill and catalog</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#create-an-alexa-music-skill">Create an Alexa Music Skill</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#create-login-with-amazon-credentials">Create Login with Amazon credentials</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#create-the-amazon-catalog">Create the Amazon catalog</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#configure-and-start-catalog-sync">2. Configure and start catalog sync</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#build-and-configure-the-lambda-zip">3. Build and configure the Lambda ZIP</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#create-a-release-package">Create a release package</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#create-the-aws-lambda-function">Create the AWS Lambda function</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#connect-and-test-the-skill">4. Connect and test the skill</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#update-the-lambda-after-a-code-change">5. Update the Lambda after a code change</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#configuration-reference">Configuration reference</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#catalog-sync-details">Catalog sync details</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#troubleshooting">Troubleshooting</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Ross Stewart
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2025, Ross Stewart.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
