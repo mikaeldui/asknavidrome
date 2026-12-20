@@ -18,8 +18,7 @@
         "toctree",
         "undoc",
         "unfavourite",
-        "Unstar",
-        "werkzeug"
+        "Unstar"
     ],
     "esbonio.sphinx.confDir": "",
     "files.associations": {

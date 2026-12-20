@@ -23,26 +23,14 @@ jobs:
       - name: Setup Python environment
         run: |
           python3 -m pip install --upgrade pip
-          pip3 install -r skill/requirements-full.txt
-          # Workaround for oscrypto bug
-          pip install --force --upgrade git+https://github.com/wbond/oscrypto.git@d5f3437
+          pip3 install -r sphinx/requirements.txt
 
       - name: Prepare for new documentation
         run: |
           rm -rf sphinx/_build
 
       - name: Generate documentation
-        run: >
-          NAVI_SKILL_ID=${{ secrets.ALEXA_SKILL_ID }}
-          NAVI_SONG_COUNT=50
-          NAVI_URL=${{ secrets.NAVIDROME_URL }}
-          NAVI_USER=${{ secrets.NAVIDROME_USER }}
-          NAVI_PASS=${{ secrets.NAVIDROME_PASSWORD }}
-          NAVI_PORT=443
-          NAVI_API_PATH=/rest
-          NAVI_API_VER=1.16.1
-          NAVI_DEBUG=1
-          make -C sphinx html
+        run: make -C sphinx html
 
       - name: Prepare documentation directory and insert files
         run: |

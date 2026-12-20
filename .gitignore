@@ -1,9 +1,12 @@
 __pycache__
-env
+target/
 sphinx/_build/*
 !sphinx/_build/.gitkeep
+docs/.buildinfo
+docs/.doctrees/
 sphinx/resources/*.bkp
 sphinx/resources/*.dtmp
 asknavidrome.log
 test.py
 NOTES.md
+.env

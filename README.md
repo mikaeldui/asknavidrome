@@ -3,15 +3,21 @@
 [![Documentation Generator](https://github.com/rosskouk/asknavidrome/actions/workflows/build_sphinx_docs.yml/badge.svg?branch=main)](https://github.com/rosskouk/asknavidrome/actions/workflows/build_sphinx_docs.yml) [![Docker Container](https://github.com/rosskouk/asknavidrome/actions/workflows/build_image.yml/badge.svg)](https://github.com/rosskouk/asknavidrome/actions/workflows/build_image.yml)
 
 
-**AskNavidrome** is an Alexa skill which allows you to play music hosted on a SubSonic API compatible media server, like Navidrome.
+**AskNavidrome** is a Rust implementation of an Alexa Music Skill backed by a
+Navidrome or other Subsonic-compatible music server.
 
-You can stream your own music collection to your Echo devices without the restrictions you would normally face with regular 
-streaming services like Amazon Music or Spotify.  AskNavidrome allows you to:
+The service exports Navidrome recordings to an Amazon Music catalog on startup
+and at a configurable interval. Synchronization sends only new, changed, and
+deleted records. The Music Skill supports Alexa's `GetPlayableContent`,
+`Initiate`, and `GetNextItem` directives.
 
-- Skip backwards and forwards in your current queue or playlist without limitation.
-- Avoid paying subscription costs.
-- Avoid being forced to listen to adverts at regular intervals.
-- Actually use the music collection you have already paid for!
-- Run the service on a PC directly or inside a Docker container.
+There are two runtime images:
 
-See the full documentation [here](https://rosskouk.github.io/asknavidrome)
+- `Dockerfile` runs the long-lived catalog sync worker and a local HTTP endpoint.
+  Keep its `/data` volume persistent so later syncs can calculate catalog deltas.
+- `Dockerfile.lambda` packages the Music Skill request handler as an AWS Lambda
+  custom runtime. Configure the Lambda ARN as the skill's endpoint in the Alexa
+  Developer Console.
+
+The HTTP endpoint is for local testing; Amazon Music Skills require a Lambda
+endpoint. See the [deployment and configuration guide](https://rosskouk.github.io/asknavidrome).
