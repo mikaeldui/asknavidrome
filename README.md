@@ -20,4 +20,4 @@ There are two runtime images:
   Developer Console.
 
 The HTTP endpoint is for local testing; Amazon Music Skills require a Lambda
-endpoint. See the [deployment and configuration guide](https://rosskouk.github.io/asknavidrome).
+endpoint. See the [deployment and configuration guide](https://mikaeldui.github.io/asknavidrome).
